@@ -1,26 +1,54 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@theme {
+    --color-brand-50: #eef2ff;
+    --color-brand-100: #e0e7ff;
+    --color-brand-200: #c7d2fe;
+    --color-brand-300: #a5b4fc;
+    --color-brand-400: #818cf8;
+    --color-brand-500: #6366f1;
+    --color-brand-600: #4f46e5;
+    --color-brand-700: #4338ca;
+    --color-brand-800: #3730a3;
+    --color-brand-900: #312e81;
+
+    --shadow-soft: 0 10px 30px rgba(0,0,0,0.08);
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --bg: #0b1020;
+    --card: #11162a;
+    --muted: #9aa3b2;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body, #__next {
+    height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    @apply bg-slate-950 text-slate-100 antialiased;
+}
+
+.container-snap {
+    @apply max-w-6xl mx-auto px-4;
+}
+
+.card {
+    @apply bg-slate-900/60 border border-slate-800 rounded-2xl shadow-soft;
+}
+
+.btn {
+    @apply inline-flex items-center gap-2 rounded-xl px-4 py-2 font-medium transition hover:opacity-90;
+}
+
+.btn-primary {
+    @apply bg-brand-500 text-white;
+}
+
+.badge {
+    @apply inline-flex items-center rounded-full border border-slate-800 bg-slate-900/70 px-2 py-0.5 text-xs text-slate-300;
+}
+
+.skeleton {
+    @apply animate-pulse rounded-xl bg-slate-800/60;
 }
